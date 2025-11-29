@@ -153,9 +153,42 @@ erp-system/
    - Administrator: http://localhost:5176
 
 4. **Login**
-   - Use any email and password
+   - Use registered account credentials (see below)
    - Role is pre-selected based on server
    - Click "Sign in" to access the dashboard
+
+## 🎯 Registered Account Credentials
+
+The system uses **pre-registered accounts only** for security. Use these credentials:
+
+### **👨‍🎓 Student Accounts**
+| Email | Password | Name | Department |
+|-------|----------|------|------------|
+| john.doe@student.klu.edu | student123 | John Doe | Computer Science |
+| jane.smith@student.klu.edu | student123 | Jane Smith | Electrical Engineering |
+| bob.johnson@student.klu.edu | student123 | Bob Johnson | Mechanical Engineering |
+| alice.brown@student.klu.edu | student123 | Alice Brown | Civil Engineering |
+| charlie.wilson@student.klu.edu | student123 | Charlie Wilson | Information Technology |
+
+### **👨‍🏫 Teacher Accounts**
+| Email | Password | Name | Department |
+|-------|----------|------|------------|
+| dr.sarah.davis@teacher.klu.edu | teacher123 | Dr. Sarah Davis | Computer Science |
+| prof.michael.johnson@teacher.klu.edu | teacher123 | Prof. Michael Johnson | Electrical Engineering |
+| dr.emily.chen@teacher.klu.edu | teacher123 | Dr. Emily Chen | Mechanical Engineering |
+| mr.robert.wilson@teacher.klu.edu | teacher123 | Mr. Robert Wilson | Civil Engineering |
+
+### **👨‍💼 Admin Accounts**
+| Email | Password | Name | Department |
+|-------|----------|------|------------|
+| admin@klu.edu | admin123 | System Administrator | IT Administration |
+| manager@klu.edu | admin123 | Academic Manager | Academic Affairs |
+
+### **🏢 Administrator Accounts**
+| Email | Password | Name | Department |
+|-------|----------|------|------------|
+| director@klu.edu | admin123 | Dr. Robert Director | Executive |
+| dean@klu.edu | admin123 | Prof. Lisa Dean | Executive |
 
 ## 🎨 UI/UX Features
 
@@ -168,10 +201,14 @@ erp-system/
 
 ## 🔐 Security Features
 
+- **Registered Accounts Only**: Pre-approved user access control
 - **Role-Based Access**: Automatic permission enforcement
+- **Account Validation**: Email and password verification against registered accounts
+- **Role Consistency**: Ensures selected role matches account registration
 - **Input Validation**: Client-side and server-side validation
 - **Session Management**: Secure user session handling
 - **Data Protection**: Safe handling of sensitive information
+- **No Public Registration**: Administrator-controlled account creation
 
 ## 📱 Browser Support
 

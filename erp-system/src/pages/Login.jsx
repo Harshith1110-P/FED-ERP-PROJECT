@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { findAccount } from '../utils/registeredAccounts';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -14,19 +15,37 @@ const Login = () => {
     e.preventDefault();
     setError('');
 
-    // Mock authentication - in real app, this would be an API call
-    if (email && password && role) {
-      const userData = {
-        id: 1,
-        email,
-        role,
-        name: role === 'student' ? 'John Doe' : role === 'teacher' ? 'Jane Smith' : role === 'admin' ? 'Admin User' : 'Dr. Robert Administrator',
-      };
-      login(userData);
-      navigate(`/${role}-dashboard`);
-    } else {
+    // Check if all fields are filled
+    if (!email || !password || !role) {
       setError('Please fill in all fields and select a role');
+      return;
     }
+
+    // Find account in registered accounts
+    const account = findAccount(email, password);
+
+    if (!account) {
+      setError('Invalid email or password. Please contact administrator for account access.');
+      return;
+    }
+
+    // Check if the selected role matches the account role
+    if (account.role !== role) {
+      setError(`This account is registered as a ${account.role}, not ${role}. Please select the correct role.`);
+      return;
+    }
+
+    // Successful login
+    const userData = {
+      id: account.id,
+      email: account.email,
+      role: account.role,
+      name: account.name,
+      ...account // Include additional account details
+    };
+
+    login(userData);
+    navigate(`/${role}-dashboard`);
   };
 
   return (
@@ -95,9 +114,19 @@ const Login = () => {
           <p style={{
             fontSize: '0.95rem',
             marginTop: '0.5rem',
-            color: '#9ca3af'
+            color: '#059669',
+            fontWeight: '600'
           }}>
-            Access your educational dashboard
+            🔐 Authorized Access Only
+          </p>
+          <p style={{
+            fontSize: '0.875rem',
+            marginTop: '0.5rem',
+            color: '#9ca3af',
+            textAlign: 'center',
+            maxWidth: '300px'
+          }}>
+            Only registered accounts can access this system. Contact administrator for account registration.
           </p>
         </div>
         <form onSubmit={handleSubmit}>
@@ -172,14 +201,22 @@ const Login = () => {
             </button>
           </div>
         </form>
-        <div style={{ textAlign: 'center', marginTop: '1rem' }}>
-          <a href="/signup" style={{
-            color: '#4f46e5',
-            textDecoration: 'none',
-            fontSize: '0.875rem'
+        <div style={{
+          textAlign: 'center',
+          marginTop: '2rem',
+          padding: '1rem',
+          backgroundColor: '#f8fafc',
+          borderRadius: '0.5rem',
+          border: '1px solid #e5e7eb'
+        }}>
+          <p style={{
+            fontSize: '0.875rem',
+            color: '#6b7280',
+            margin: '0'
           }}>
-            Don't have an account? Sign up
-          </a>
+            <strong>Need Account Access?</strong><br />
+            Contact your system administrator for account registration and credentials.
+          </p>
         </div>
       </div>
     </div>
