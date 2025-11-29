@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { addAccount, emailExists } from '../utils/registeredAccounts';
+import { useAuth } from '../contexts/AuthContext';
 
 const AccountRequest = () => {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -95,6 +98,12 @@ const AccountRequest = () => {
       return false;
     }
 
+    // Check if email already exists
+    if (emailExists(formData.email)) {
+      setError('This email address is already registered. Please use a different email or contact administrator.');
+      return false;
+    }
+
     // Password validation
     const passwordError = validatePassword(formData.password);
     if (passwordError) {
@@ -119,29 +128,48 @@ const AccountRequest = () => {
       return;
     }
 
-    // In a real application, this would send the request to a backend API
-    // For now, we'll simulate submission
-    console.log('Account Request Submitted:', formData);
+    try {
+      // Create the account data
+      const accountData = {
+        email: formData.email,
+        password: formData.password,
+        role: formData.role,
+        name: formData.fullName,
+        department: formData.department,
+        ...(formData.role === 'student' && { studentId: formData.studentId, year: '1st Year' }),
+        ...(formData.role !== 'student' && {
+          employeeId: formData.employeeId,
+          designation: formData.role === 'teacher' ? 'Lecturer' : 'Administrator'
+        })
+      };
 
-    // Show success message
-    setSubmitted(true);
+      // Add the account to the system
+      const newAccount = addAccount(accountData);
+      console.log('Account Created:', newAccount);
 
-    // Reset form after 3 seconds
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({
-        fullName: '',
-        email: '',
-        role: '',
-        department: '',
-        studentId: '',
-        employeeId: '',
-        password: '',
-        confirmPassword: '',
-        reason: '',
-        contactNumber: ''
-      });
-    }, 3000);
+      // Log the user in automatically
+      const userData = {
+        id: newAccount.id,
+        email: newAccount.email,
+        role: newAccount.role,
+        name: newAccount.name,
+        ...newAccount // Include additional account details
+      };
+
+      login(userData);
+
+      // Show success message and redirect
+      setSubmitted(true);
+
+      // Redirect to dashboard after showing success message
+      setTimeout(() => {
+        navigate(`/${formData.role}-dashboard`);
+      }, 2000);
+
+    } catch (error) {
+      console.error('Error creating account:', error);
+      setError('An error occurred while creating your account. Please try again.');
+    }
   };
 
   if (submitted) {
@@ -180,23 +208,41 @@ const AccountRequest = () => {
             color: '#111827',
             marginBottom: '1rem'
           }}>
-            Request Submitted Successfully!
+            Account Created Successfully!
           </h2>
           <p style={{
             color: '#6b7280',
             marginBottom: '2rem',
             lineHeight: '1.6'
           }}>
-            Your account request has been submitted for review. You will receive an email notification
-            within 2-3 business days with your account credentials and login instructions.
+            Welcome to KL University ERP System! Your account has been created and you are being
+            automatically logged in. You will be redirected to your dashboard in a moment.
           </p>
-          <button
-            onClick={() => navigate('/login')}
-            className="btn btn-primary"
-            style={{ width: '100%' }}
-          >
-            Return to Login
-          </button>
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '1rem',
+            color: '#059669',
+            fontSize: '0.875rem',
+            fontWeight: '500'
+          }}>
+            <div style={{
+              width: '1rem',
+              height: '1rem',
+              border: '2px solid #059669',
+              borderTop: '2px solid transparent',
+              borderRadius: '50%',
+              animation: 'spin 1s linear infinite'
+            }}></div>
+            Redirecting to dashboard...
+          </div>
+          <style>{`
+            @keyframes spin {
+              0% { transform: rotate(0deg); }
+              100% { transform: rotate(360deg); }
+            }
+          `}</style>
         </div>
       </div>
     );
@@ -542,7 +588,7 @@ const AccountRequest = () => {
             color: '#374151',
             marginBottom: '0.5rem'
           }}>
-            What happens next?
+            Instant Account Creation
           </h3>
           <div style={{
             fontSize: '0.875rem',
@@ -550,13 +596,16 @@ const AccountRequest = () => {
             lineHeight: '1.5'
           }}>
             <p style={{ margin: '0.5rem 0' }}>
-              1. Your request will be reviewed by system administrators within 2-3 business days
+              ✅ Your account is created instantly upon form submission
             </p>
             <p style={{ margin: '0.5rem 0' }}>
-              2. You will receive an email confirmation with your account credentials
+              ✅ Automatic login with your chosen credentials
             </p>
             <p style={{ margin: '0.5rem 0' }}>
-              3. Use the provided credentials to access the ERP system
+              ✅ Immediate access to your role-specific dashboard
+            </p>
+            <p style={{ margin: '0.5rem 0', color: '#059669', fontWeight: '500' }}>
+              🚀 No waiting period - start using the ERP system right away!
             </p>
           </div>
         </div>

@@ -152,11 +152,22 @@ export const REGISTERED_ACCOUNTS = [
   }
 ];
 
-// Helper function to find account by email and password
+// Helper function to find account by email and password (updated to include stored accounts)
 export const findAccount = (email, password) => {
-  return REGISTERED_ACCOUNTS.find(
+  // First check registered accounts
+  let account = REGISTERED_ACCOUNTS.find(
     account => account.email === email && account.password === password
   );
+
+  // If not found, check stored accounts
+  if (!account) {
+    const storedAccounts = getStoredAccounts();
+    account = storedAccounts.find(
+      account => account.email === email && account.password === password
+    );
+  }
+
+  return account;
 };
 
 // Helper function to get all accounts by role
@@ -166,5 +177,37 @@ export const getAccountsByRole = (role) => {
 
 // Helper function to check if email exists
 export const emailExists = (email) => {
-  return REGISTERED_ACCOUNTS.some(account => account.email === email);
+  const storedAccounts = getStoredAccounts();
+  return [...REGISTERED_ACCOUNTS, ...storedAccounts].some(account => account.email === email);
+};
+
+// Helper function to add a new account (stores in localStorage for persistence)
+export const addAccount = (accountData) => {
+  const storedAccounts = getStoredAccounts();
+  const newId = Math.max(
+    ...REGISTERED_ACCOUNTS.map(a => a.id),
+    ...storedAccounts.map(a => a.id),
+    0
+  ) + 1;
+
+  const newAccount = {
+    id: newId,
+    ...accountData
+  };
+
+  storedAccounts.push(newAccount);
+  localStorage.setItem('dynamicAccounts', JSON.stringify(storedAccounts));
+
+  return newAccount;
+};
+
+// Helper function to get stored accounts from localStorage
+export const getStoredAccounts = () => {
+  try {
+    const stored = localStorage.getItem('dynamicAccounts');
+    return stored ? JSON.parse(stored) : [];
+  } catch (error) {
+    console.error('Error loading stored accounts:', error);
+    return [];
+  }
 };

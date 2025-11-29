@@ -162,16 +162,16 @@ erp-system/
 ### **For Existing Users**
 The system uses **pre-registered accounts only** for security. Use these credentials:
 
-### **For New Users - Account Request Process**
+### **For New Users - Instant Account Creation**
 If you don't have an account yet, follow these steps:
 
 1. **Visit any server** (e.g., http://localhost:5173)
 2. **Click "Request Account Access"** on the login page
-3. **Fill out the account request form** with your details
-4. **Submit your request** for administrator review
-5. **Wait for approval** (2-3 business days)
-6. **Receive credentials** via email
-7. **Login with provided credentials**
+3. **Fill out the account request form** with your details and create a strong password
+4. **Submit your request** - account is created instantly
+5. **Automatic login** with your chosen credentials
+6. **Immediate access** to your role-specific dashboard
+7. **Start using the ERP system** right away!
 
 ### **Account Request Form Requirements**
 - **Full Name**: Your complete legal name
