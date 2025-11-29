@@ -25,6 +25,7 @@ import MessageTeacher from './pages/MessageTeacher';
 import StudentRecords from './pages/StudentRecords';
 import Grading from './pages/Grading';
 import ClassSchedule from './pages/ClassSchedule';
+import AccountRequest from './pages/AccountRequest';
 import PrivateRoute from './components/PrivateRoute';
 
 function App() {
@@ -36,6 +37,7 @@ function App() {
             <Routes>
             <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/account-request" element={<AccountRequest />} />
             <Route path="/signup" element={<Signup />} />
             <Route
               path="/student-dashboard"

@@ -157,9 +157,39 @@ erp-system/
    - Role is pre-selected based on server
    - Click "Sign in" to access the dashboard
 
-## 🎯 Registered Account Credentials
+## 🎯 Account Access Process
 
+### **For Existing Users**
 The system uses **pre-registered accounts only** for security. Use these credentials:
+
+### **For New Users - Account Request Process**
+If you don't have an account yet, follow these steps:
+
+1. **Visit any server** (e.g., http://localhost:5173)
+2. **Click "Request Account Access"** on the login page
+3. **Fill out the account request form** with your details
+4. **Submit your request** for administrator review
+5. **Wait for approval** (2-3 business days)
+6. **Receive credentials** via email
+7. **Login with provided credentials**
+
+### **Account Request Form Requirements**
+- **Full Name**: Your complete legal name
+- **University Email**: Must end with @klu.edu
+- **Role**: Student, Teacher, or Administrator
+- **Department**: Your academic department
+- **ID**: Student ID (for students) or Employee ID (for faculty/admin)
+- **Reason**: Why you need ERP system access
+- **Contact**: Optional phone number for urgent contact
+
+### **What Happens After Submission?**
+1. **Immediate Confirmation**: Success message displayed
+2. **Administrator Review**: Request reviewed within 2-3 business days
+3. **Email Notification**: Approval/rejection sent to your email
+4. **Account Creation**: If approved, account added to system
+5. **Credential Delivery**: Login details sent via email
+
+### **Current Registered Accounts**
 
 ## 👤 How to Create New Accounts
 

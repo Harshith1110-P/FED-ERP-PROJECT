@@ -204,7 +204,7 @@ const Login = () => {
         <div style={{
           textAlign: 'center',
           marginTop: '2rem',
-          padding: '1rem',
+          padding: '1.5rem',
           backgroundColor: '#f8fafc',
           borderRadius: '0.5rem',
           border: '1px solid #e5e7eb'
@@ -212,10 +212,34 @@ const Login = () => {
           <p style={{
             fontSize: '0.875rem',
             color: '#6b7280',
-            margin: '0'
+            margin: '0 0 1rem 0'
           }}>
-            <strong>Need Account Access?</strong><br />
-            Contact your system administrator for account registration and credentials.
+            <strong>Need Account Access?</strong>
+          </p>
+          <button
+            onClick={() => navigate('/account-request')}
+            style={{
+              backgroundColor: '#059669',
+              color: 'white',
+              padding: '0.5rem 1.5rem',
+              borderRadius: '0.375rem',
+              fontSize: '0.875rem',
+              fontWeight: '500',
+              border: 'none',
+              cursor: 'pointer',
+              marginRight: '0.5rem'
+            }}
+            onMouseOver={(e) => e.target.style.backgroundColor = '#047857'}
+            onMouseOut={(e) => e.target.style.backgroundColor = '#059669'}
+          >
+            Request Account Access
+          </button>
+          <p style={{
+            fontSize: '0.75rem',
+            color: '#9ca3af',
+            margin: '0.5rem 0 0 0'
+          }}>
+            Or contact your system administrator directly
           </p>
         </div>
       </div>
