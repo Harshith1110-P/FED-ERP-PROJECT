@@ -10,6 +10,8 @@ const AccountRequest = () => {
     department: '',
     studentId: '',
     employeeId: '',
+    password: '',
+    confirmPassword: '',
     reason: '',
     contactNumber: ''
   });
@@ -35,8 +37,37 @@ const AccountRequest = () => {
     }));
   };
 
+  const validatePassword = (password) => {
+    // Password must be at least 8 characters long
+    if (password.length < 8) {
+      return 'Password must be at least 8 characters long';
+    }
+
+    // Must contain at least one uppercase letter
+    if (!/[A-Z]/.test(password)) {
+      return 'Password must contain at least one uppercase letter';
+    }
+
+    // Must contain at least one lowercase letter
+    if (!/[a-z]/.test(password)) {
+      return 'Password must contain at least one lowercase letter';
+    }
+
+    // Must contain at least one number
+    if (!/\d/.test(password)) {
+      return 'Password must contain at least one number';
+    }
+
+    // Must contain at least one special character
+    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) {
+      return 'Password must contain at least one special character';
+    }
+
+    return null; // Password is valid
+  };
+
   const validateForm = () => {
-    if (!formData.fullName || !formData.email || !formData.role || !formData.reason) {
+    if (!formData.fullName || !formData.email || !formData.role || !formData.password || !formData.confirmPassword || !formData.reason) {
       setError('Please fill in all required fields');
       return false;
     }
@@ -61,6 +92,19 @@ const AccountRequest = () => {
     // University email validation
     if (!formData.email.includes('@klu.edu')) {
       setError('Please use a valid KL University email address (@klu.edu)');
+      return false;
+    }
+
+    // Password validation
+    const passwordError = validatePassword(formData.password);
+    if (passwordError) {
+      setError(passwordError);
+      return false;
+    }
+
+    // Password confirmation validation
+    if (formData.password !== formData.confirmPassword) {
+      setError('Passwords do not match. Please confirm your password.');
       return false;
     }
 
@@ -92,6 +136,8 @@ const AccountRequest = () => {
         department: '',
         studentId: '',
         employeeId: '',
+        password: '',
+        confirmPassword: '',
         reason: '',
         contactNumber: ''
       });
@@ -362,6 +408,41 @@ const AccountRequest = () => {
                   />
                 </div>
               )}
+
+              {/* Password */}
+              <div className="form-group">
+                <label className="form-label" style={{ display: 'block', marginBottom: '0.5rem' }}>
+                  Password *
+                </label>
+                <input
+                  type="password"
+                  name="password"
+                  value={formData.password}
+                  onChange={handleInputChange}
+                  className="form-input"
+                  placeholder="Create a strong password"
+                  required
+                />
+                <small style={{ color: '#6b7280', fontSize: '0.75rem', marginTop: '0.25rem', display: 'block' }}>
+                  Must be 8+ characters with uppercase, lowercase, number, and special character
+                </small>
+              </div>
+
+              {/* Confirm Password */}
+              <div className="form-group">
+                <label className="form-label" style={{ display: 'block', marginBottom: '0.5rem' }}>
+                  Confirm Password *
+                </label>
+                <input
+                  type="password"
+                  name="confirmPassword"
+                  value={formData.confirmPassword}
+                  onChange={handleInputChange}
+                  className="form-input"
+                  placeholder="Confirm your password"
+                  required
+                />
+              </div>
 
               {/* Contact Number */}
               <div className="form-group">

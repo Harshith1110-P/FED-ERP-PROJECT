@@ -179,8 +179,23 @@ If you don't have an account yet, follow these steps:
 - **Role**: Student, Teacher, or Administrator
 - **Department**: Your academic department
 - **ID**: Student ID (for students) or Employee ID (for faculty/admin)
+- **Password**: Strong password meeting security requirements
+- **Confirm Password**: Must match the password field
 - **Reason**: Why you need ERP system access
 - **Contact**: Optional phone number for urgent contact
+
+### **Password Requirements**
+Your password must meet these security standards:
+- **Minimum 8 characters** long
+- **At least one uppercase letter** (A-Z)
+- **At least one lowercase letter** (a-z)
+- **At least one number** (0-9)
+- **At least one special character** (!@#$%^&*()_+-=[]{}|;':",./<>?)
+
+**Example strong passwords:**
+- `MySecurePass123!`
+- `University@2024`
+- `KLUstudent#456`
 
 ### **What Happens After Submission?**
 1. **Immediate Confirmation**: Success message displayed
