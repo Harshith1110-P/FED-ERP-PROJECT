@@ -138,6 +138,17 @@ export const REGISTERED_ACCOUNTS = [
     employeeId: 'DEA2024001',
     department: 'Executive',
     designation: 'Dean'
+  },
+  // Example: New account added via manual process
+  {
+    id: 14,
+    email: 'demo.student@student.klu.edu',
+    password: 'demo123',
+    role: 'student',
+    name: 'Demo Student',
+    studentId: 'STU2024006',
+    department: 'Computer Science',
+    year: '1st Year'
   }
 ];
 

@@ -161,6 +161,107 @@ erp-system/
 
 The system uses **pre-registered accounts only** for security. Use these credentials:
 
+## 👤 How to Create New Accounts
+
+### **Method 1: Admin User Management (Runtime)**
+Administrators can add new accounts through the system interface:
+
+1. **Login as Admin** using admin credentials
+2. **Navigate to Admin Dashboard** → **User Management**
+3. **Click "Add User"** button
+4. **Fill in account details**:
+   - Full Name
+   - Email Address (must follow university format)
+   - Role (Student/Teacher/Admin/Administrator)
+5. **Click "Add User"** to create the account
+6. **New account is immediately available** for login
+
+### **Method 2: Manual Account Addition (Development)**
+For development or bulk account creation:
+
+1. **Open `src/utils/registeredAccounts.js`**
+2. **Add new account object** to the `REGISTERED_ACCOUNTS` array:
+
+```javascript
+{
+  id: 14, // Next sequential ID
+  email: "new.student@klu.edu",
+  password: "securepassword123",
+  role: "student",
+  name: "New Student Name",
+  studentId: "STU2024006",
+  department: "Computer Science",
+  year: "1st Year"
+}
+```
+
+3. **Save the file** and restart the development server
+4. **New account is available** for immediate login
+
+### **Account Format Guidelines**
+
+#### **Student Accounts**
+- **Email**: `firstname.lastname@student.klu.edu`
+- **Password**: `student123` (standard) or custom
+- **ID Format**: `STU2024XXX` (sequential)
+- **Required Fields**: `studentId`, `department`, `year`
+
+#### **Teacher Accounts**
+- **Email**: `firstname.lastname@teacher.klu.edu`
+- **Password**: `teacher123` (standard) or custom
+- **ID Format**: `TCH2024XXX` (sequential)
+- **Required Fields**: `employeeId`, `department`, `designation`
+
+#### **Admin Accounts**
+- **Email**: `role@klu.edu` (e.g., `admin@klu.edu`)
+- **Password**: `admin123` (standard)
+- **ID Format**: `ADM2024XXX` (sequential)
+- **Required Fields**: `employeeId`, `department`, `designation`
+
+#### **Administrator Accounts**
+- **Email**: `title@klu.edu` (e.g., `director@klu.edu`)
+- **Password**: `admin123` (standard)
+- **ID Format**: `DIR2024XXX`, `DEA2024XXX` (sequential)
+- **Required Fields**: `employeeId`, `department`, `designation`
+
+### **Security Best Practices**
+
+- **Use university email format** for all accounts
+- **Set strong passwords** for production use
+- **Assign appropriate roles** based on user responsibilities
+- **Keep account IDs sequential** for database consistency
+- **Document account creation** for audit purposes
+
+### **Bulk Account Creation**
+
+For adding multiple accounts, use this template:
+
+```javascript
+// Add to registeredAccounts.js
+{
+  id: 15,
+  email: "bulk.student1@student.klu.edu",
+  password: "student123",
+  role: "student",
+  name: "Bulk Student 1",
+  studentId: "STU2024007",
+  department: "Information Technology",
+  year: "2nd Year"
+},
+{
+  id: 16,
+  email: "bulk.teacher1@teacher.klu.edu",
+  password: "teacher123",
+  role: "teacher",
+  name: "Bulk Teacher 1",
+  employeeId: "TCH2024005",
+  department: "Electrical Engineering",
+  designation: "Lecturer"
+}
+```
+
+**Note**: After manual account addition, commit changes to version control for tracking.
+
 ### **👨‍🎓 Student Accounts**
 | Email | Password | Name | Department |
 |-------|----------|------|------------|
@@ -169,6 +270,7 @@ The system uses **pre-registered accounts only** for security. Use these credent
 | bob.johnson@student.klu.edu | student123 | Bob Johnson | Mechanical Engineering |
 | alice.brown@student.klu.edu | student123 | Alice Brown | Civil Engineering |
 | charlie.wilson@student.klu.edu | student123 | Charlie Wilson | Information Technology |
+| demo.student@student.klu.edu | demo123 | Demo Student | Computer Science |
 
 ### **👨‍🏫 Teacher Accounts**
 | Email | Password | Name | Department |
