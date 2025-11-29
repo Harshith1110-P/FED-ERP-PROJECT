@@ -1,33 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import { useAcademicData } from '../contexts/AcademicDataContext';
 import { useNavigate } from 'react-router-dom';
 
 const AcademicRecords = () => {
   const { user } = useAuth();
+  const { academicData, calculateGPA } = useAcademicData();
   const navigate = useNavigate();
 
-  // Mock data - in real app, this would come from API
-  const [grades] = useState([
-    { subject: 'Mathematics', grade: 'A', semester: 'Fall 2024', credits: 4 },
-    { subject: 'Physics', grade: 'B+', semester: 'Fall 2024', credits: 3 },
-    { subject: 'Chemistry', grade: 'A-', semester: 'Fall 2024', credits: 3 },
-    { subject: 'Computer Science', grade: 'A', semester: 'Spring 2024', credits: 4 },
-    { subject: 'English', grade: 'B', semester: 'Spring 2024', credits: 2 },
-  ]);
+  const grades = academicData.academicRecords;
 
-  const calculateGPA = () => {
-    const gradePoints = { 'A': 4.0, 'A-': 3.7, 'B+': 3.3, 'B': 3.0, 'B-': 2.7, 'C+': 2.3, 'C': 2.0 };
-    let totalPoints = 0;
-    let totalCredits = 0;
-
-    grades.forEach(course => {
-      const points = gradePoints[course.grade] || 0;
-      totalPoints += points * course.credits;
-      totalCredits += course.credits;
-    });
-
-    return totalCredits > 0 ? (totalPoints / totalCredits).toFixed(2) : '0.00';
-  };
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#f3f4f6' }}>

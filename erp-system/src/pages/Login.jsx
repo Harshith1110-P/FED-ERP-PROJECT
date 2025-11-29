@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('student');
+  const [role, setRole] = useState(import.meta.env.VITE_DEFAULT_ROLE || '');
   const [error, setError] = useState('');
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -15,17 +15,17 @@ const Login = () => {
     setError('');
 
     // Mock authentication - in real app, this would be an API call
-    if (email && password) {
+    if (email && password && role) {
       const userData = {
         id: 1,
         email,
         role,
-        name: role === 'student' ? 'John Doe' : 'Jane Smith',
+        name: role === 'student' ? 'John Doe' : role === 'teacher' ? 'Jane Smith' : role === 'admin' ? 'Admin User' : 'Dr. Robert Administrator',
       };
       login(userData);
       navigate(`/${role}-dashboard`);
     } else {
-      setError('Please fill in all fields');
+      setError('Please fill in all fields and select a role');
     }
   };
 
@@ -35,16 +35,13 @@ const Login = () => {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: '#f9fafb',
-      padding: '3rem 1rem'
+      background: 'linear-gradient(135deg, var(--gray-50) 0%, var(--gray-100) 100%)',
+      padding: 'var(--desktop-content-padding)'
     }}>
-      <div style={{
-        maxWidth: '28rem',
+      <div className="card" style={{
+        maxWidth: '32rem',
         width: '100%',
-        backgroundColor: 'white',
-        padding: '2rem',
-        borderRadius: '0.5rem',
-        boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)'
+        padding: '3rem'
       }}>
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
           <div style={{
@@ -103,43 +100,26 @@ const Login = () => {
             Access your educational dashboard
           </p>
         </div>
-        <form onSubmit={handleSubmit} style={{ spaceY: '1.5rem' }}>
-          <div style={{ marginBottom: '1rem' }}>
-            <label htmlFor="role" style={{
-              display: 'block',
-              fontSize: '0.875rem',
-              fontWeight: '500',
-              color: '#374151',
-              marginBottom: '0.5rem'
-            }}>
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="role" className="form-label">
               Role
             </label>
             <select
               id="role"
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '0.5rem 0.75rem',
-                border: '1px solid #d1d5db',
-                borderRadius: '0.375rem',
-                fontSize: '0.875rem',
-                backgroundColor: 'white',
-                color: '#374151'
-              }}
+              className="form-select"
             >
+              <option value="" disabled>Select a role</option>
               <option value="student">Student</option>
               <option value="teacher">Teacher</option>
+              <option value="admin">Admin</option>
+              <option value="administrator">Administrator</option>
             </select>
           </div>
-          <div style={{ marginBottom: '1rem' }}>
-            <label htmlFor="email-address" style={{
-              display: 'block',
-              fontSize: '0.875rem',
-              fontWeight: '500',
-              color: '#374151',
-              marginBottom: '0.5rem'
-            }}>
+          <div className="form-group">
+            <label htmlFor="email-address" className="form-label">
               Email address
             </label>
             <input
@@ -148,26 +128,14 @@ const Login = () => {
               type="email"
               autoComplete="email"
               required
-              style={{
-                width: '100%',
-                padding: '0.5rem 0.75rem',
-                border: '1px solid #d1d5db',
-                borderRadius: '0.375rem',
-                fontSize: '0.875rem'
-              }}
+              className="form-input"
               placeholder="Email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
-          <div style={{ marginBottom: '1rem' }}>
-            <label htmlFor="password" style={{
-              display: 'block',
-              fontSize: '0.875rem',
-              fontWeight: '500',
-              color: '#374151',
-              marginBottom: '0.5rem'
-            }}>
+          <div className="form-group">
+            <label htmlFor="password" className="form-label">
               Password
             </label>
             <input
@@ -176,13 +144,7 @@ const Login = () => {
               type="password"
               autoComplete="current-password"
               required
-              style={{
-                width: '100%',
-                padding: '0.5rem 0.75rem',
-                border: '1px solid #d1d5db',
-                borderRadius: '0.375rem',
-                fontSize: '0.875rem'
-              }}
+              className="form-input"
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -203,19 +165,8 @@ const Login = () => {
           <div>
             <button
               type="submit"
-              style={{
-                width: '100%',
-                padding: '0.5rem 1rem',
-                backgroundColor: '#4f46e5',
-                color: 'white',
-                border: 'none',
-                borderRadius: '0.375rem',
-                fontSize: '0.875rem',
-                fontWeight: '500',
-                cursor: 'pointer'
-              }}
-              onMouseOver={(e) => e.target.style.backgroundColor = '#4338ca'}
-              onMouseOut={(e) => e.target.style.backgroundColor = '#4f46e5'}
+              className="btn btn-primary"
+              style={{ width: '100%' }}
             >
               Sign in
             </button>
